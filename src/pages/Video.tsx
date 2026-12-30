@@ -162,9 +162,10 @@ const VideoPage = () => {
     const fetchData = async () => {
       try {
         const videoRes = await axios.get(`${API_BASE}/video/getVideo/${videoId}`, { headers });
-        const res = await axios.get(`${API_BASE}/user/uploader/${videoRes.data.message.uploaderId}`, { headers });
-        
-        setUploaderProfile(res.data.user);
+        if (currentUserToken) {
+          const res = await axios.get(`${API_BASE}/user/uploader/${videoRes.data.message.uploaderId}`, { headers });
+          setUploaderProfile(res.data.user);
+        }
 
         dispatch(fetchSuccess(videoRes.data));
 
@@ -200,7 +201,7 @@ const VideoPage = () => {
   };
 
   const flagVideo = async () => {
-    const res = await axios.put(`${API_BASE}/video/${currentVideo.message.video_id}/moderate`, {}, {headers});
+    await axios.put(`${API_BASE}/video/${currentVideo.message.video_id}/moderate`, { moderated: !currentVideo.message.moderated }, {headers});
     const videoRes = await axios.get(`${API_BASE}/video/getVideo/${videoId}`, { headers });
 
     dispatch(moderate(videoRes.data));

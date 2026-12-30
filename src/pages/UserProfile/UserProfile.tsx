@@ -29,6 +29,7 @@ type UserDataType = {
   name: string;
   email: string;
   password: string;
+  currentPassword: string;
 };
 
 type EditModeType = {
@@ -52,6 +53,7 @@ const Profile: React.FC = () => {
     name: "",
     email: "",
     password: "",
+    currentPassword: "",
   });
   const [editMode, setEditMode] = useState<boolean>(false); // Explicit boolean state
   const currentToken = useSelector(
@@ -84,6 +86,7 @@ const Profile: React.FC = () => {
             response.data.user.firstName + " " + response.data.user.lastName,
           email: response.data.user.email,
           password: "",
+          currentPassword: "",
         };
 
         setUser(newUser);
@@ -110,6 +113,7 @@ const Profile: React.FC = () => {
       let body = {
         email: user.email,
         password: user.password,
+        currentPassword: user.currentPassword,
       };
 
       const updateRes = await axios.put(
@@ -119,6 +123,7 @@ const Profile: React.FC = () => {
       );
 
       alert("Profile updated successfully!");
+      setUser((prev) => ({ ...prev, password: "", currentPassword: "" }));
       setEditMode(false);
     } catch (error) {
       console.error("Failed to update profile", error);

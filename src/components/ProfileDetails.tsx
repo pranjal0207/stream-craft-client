@@ -43,6 +43,7 @@ type UserDataType = {
   name: string;
   email: string;
   password: string;
+  currentPassword?: string;
 };
 
 // Props type definition
@@ -73,13 +74,14 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({
     <>
       <h1>User Profile</h1>
       {Object.keys(user).map((field) => (
-        (!showPassword && field === 'password') ? null : (
+        (field === 'password' && !showPassword) || (field === 'currentPassword' && !editMode) ? null : (
           <div key={field as keyof UserDataType}>
             {editMode ? (
               <>
-                New {field}:
+                {field === 'currentPassword' ? 'Current password' : `New ${field}`}:
                 <Input
-                  type={field === 'password' ? 'password' : 'text'}
+                  aria-label={field === 'currentPassword' ? 'Current password' : `New ${field}`}
+                  type={field === 'password' || field === 'currentPassword' ? 'password' : 'text'}
                   value={user[field as keyof UserDataType]}
                   onChange={(e) => handleChange(field as keyof UserDataType, e.target.value)}
                 />

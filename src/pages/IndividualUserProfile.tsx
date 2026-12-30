@@ -32,6 +32,7 @@ type UserDataType = {
     name: string;
     email: string;
     password: string;
+    currentPassword?: string;
 };
 
 type EditModeType = {
