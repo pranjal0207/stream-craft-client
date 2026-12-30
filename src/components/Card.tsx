@@ -82,7 +82,7 @@ const Card = ({ video } : any) => {
       const res = await axios.get(`${API_BASE}/user/uploader/${video.uploaderId}`, { headers });
       setUploaderProfile(res.data.user);
     };
-    fetchProfile();
+    if (currentUserToken) fetchProfile();
 
     const fetchThumbnail = async () => {
       const res = await axios.get(`${API_BASE}/video/getThumbnail/${video.video_id}`, { headers });

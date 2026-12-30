@@ -33,7 +33,7 @@ const SubscribersPage = () => {
                 setUserName(firstName || "");
             } else {
                 const userSubscribers = await client.getUploaderSubscribers(user_id);
-                setUserList(userSubscribers.subscribers);
+                setUserList(userSubscribers.subscribers || []);
                 setUserName(userSubscribers.name)
             }
         };

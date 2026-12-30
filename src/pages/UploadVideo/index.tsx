@@ -31,7 +31,7 @@ const UploadVideo = () => {
     const [videoFile, setVideoFile] = useState<File | null>(null);
     const [thumbnail, setThumbnail] = useState<File | null>(null);
     const [errorMessage, setErrorMessage] = useState<string>('');
-    const [videoTag, setVideoTag] = useState<string>('');
+    const [videoTag, setVideoTag] = useState<string>('Sports');
 
     const currentUserToken = useSelector((state:StreamCraftState) => state.authReducer.token);
     const currentUserType = useSelector((state: StreamCraftState) => state.authReducer.type);
@@ -128,7 +128,7 @@ const UploadVideo = () => {
                                         <option value="Sports">Sports</option>
                                         <option value="Gaming">Gaming</option>
                                         <option value="Music">Music</option>
-                                        <option value="Music">Movies</option>
+                                        <option value="Movies">Movies</option>
                                         <option value="News">News</option>
                                     </select>
                                 </div>
